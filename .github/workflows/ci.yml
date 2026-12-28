@@ -37,10 +37,17 @@ jobs:
       # achou 5 advisories com correção disponível (rustls-webpki
       # RUSTSEC-2026-0382, serde_json RUSTSEC-2026-0649/0650/0659,
       # url RUSTSEC-2026-0592) — nenhuma delas era bloqueada pelo CI.
+      #
+      # Usamos `cargo audit` direto em vez da action rustsec/audit-check:
+      # a action tenta criar um check-run via API e falha com
+      # "Resource not accessible by integration" (o GITHUB_TOKEN não tem
+      # `checks: write` por padrão). O binário vem pré-compilado via
+      # taiki-e/install-action — sem os ~2min de compilação do cargo-audit.
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@cargo-audit
+
       - name: Security audit (RustSec)
-        uses: rustsec/audit-check@v2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+        run: cargo audit
 
       - name: Build demo
         run: cargo build --bin demo
