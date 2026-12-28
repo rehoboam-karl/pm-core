@@ -113,7 +113,7 @@ fn demo_market_momentum() {
         spread_pct_now: 0.015,
         spread_pct_1h_ago: 0.015,
         price_1h_ago: 0.55,
-        price_now: 0.56,  // +1.8%
+        price_now: 0.56, // +1.8%
         whale_fill_price: 0.56,
         num_unique_traders_24h: 8,
     };
@@ -128,9 +128,9 @@ fn demo_market_momentum() {
         volume_24h: 75_000.0,
         volume_7d_avg: 50_000.0,
         spread_pct_now: 0.005,
-        spread_pct_1h_ago: 0.015,  // spread tightened
+        spread_pct_1h_ago: 0.015, // spread tightened
         price_1h_ago: 0.55,
-        price_now: 0.562,  // +2.2%
+        price_now: 0.562, // +2.2%
         whale_fill_price: 0.562,
         num_unique_traders_24h: 15,
     };
@@ -145,9 +145,9 @@ fn demo_market_momentum() {
         volume_24h: 25_000.0,
         volume_7d_avg: 50_000.0,
         spread_pct_now: 0.03,
-        spread_pct_1h_ago: 0.01,  // spread widened
+        spread_pct_1h_ago: 0.01, // spread widened
         price_1h_ago: 0.57,
-        price_now: 0.558,  // -2.1%
+        price_now: 0.558, // -2.1%
         whale_fill_price: 0.558,
         num_unique_traders_24h: 3,
     };
