@@ -33,6 +33,15 @@ jobs:
       - name: Tests
         run: cargo test --all-features --all
 
+      # Gate de vulnerabilidades Rust. Em 28/12/2026 o `cargo audit` local
+      # achou 5 advisories com correção disponível (rustls-webpki
+      # RUSTSEC-2026-0382, serde_json RUSTSEC-2026-0649/0650/0659,
+      # url RUSTSEC-2026-0592) — nenhuma delas era bloqueada pelo CI.
+      - name: Security audit (RustSec)
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build demo
         run: cargo build --bin demo
 

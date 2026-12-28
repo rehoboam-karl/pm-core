@@ -1,5 +1,8 @@
 /target
-Cargo.lock
+# Cargo.lock: commitado de proposito — o repo tambem publica o bin `demo`
+# e builds reprodutiveis + cargo audit dependem de um lock fixo.
+# (o crates.io ignora o lock no publish da lib, entao consumidores nao
+# sao afetados — ver RUSTSEC-2026-0382/0649/0650/0659/0592)
 *.pdb
 .env
 *.log
